@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Studio | DivaCart - Fashion Inspiration & Trends</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff4d94;
+            --secondary: #6a11cb;
+            --accent: #ff9a8b;
+            --dark: #2d2d44;
+            --light: #f8f9fa;
+            --text: #333333;
+            --text-light: #777777;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .style-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .style-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .style-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Section Styles */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* Style Studio Navigation */
+        .style-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 20px 0;
+            margin: 30px 0;
+            scrollbar-width: thin;
+        }
+
+        .style-nav::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .style-nav::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .style-nav-item {
+            flex: 0 0 auto;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .style-nav-item.active, .style-nav-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .style-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Style Studio Content */
+        .style-content {
+            display: none;
+        }
+
+        .style-content.active {
+            display: block;
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img, .gallery-item:hover video {
+            transform: scale(1.05);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .gallery-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .gallery-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .save-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .save-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .save-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Style Tips Section */
+        .style-tips {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 80px 0;
+            margin: 60px 0;
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .tip-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .tip-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Fashion Trends */
+        .trends-section {
+            margin: 60px 0;
+        }
+
+        .trends-carousel {
+            position: relative;
+            margin: 40px 0;
+        }
+
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 20px;
+            padding: 10px 0;
+            scrollbar-width: thin;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .carousel-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .trend-item {
+            flex: 0 0 350px;
+            scroll-snap-align: start;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .trend-item img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .trend-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 20px;
+        }
+
+        .trend-title {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* Featured Looks */
+        .featured-looks {
+            margin: 60px 0;
+        }
+
+        .looks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .look-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .look-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .look-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .look-info {
+            padding: 20px;
+        }
+
+        .look-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .look-description {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .look-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-look-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .shop-look-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* Community Section */
+        .community-section {
+            background: var(--light);
+            padding: 80px 0;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .community-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .community-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .community-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+        }
+
+        .community-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin: 60px 0;
+            border-radius: var(--radius);
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cta:hover {
+            background: var(--light);
+            transform: translateY(-3px);
+        }
+
+        .btn-cta-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-cta-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbbbbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbbbbb;
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 1000px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .modal-image {
+            width: 100%;
+            border-radius: var(--radius);
+        }
+
+        .modal-info h2 {
+            margin-bottom: 15px;
+        }
+
+        .modal-description {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .modal-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .modal-tag {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            nav {
+                order: 3;
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .user-actions {
+                margin-left: auto;
+            }
+            
+            .style-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .community-stats {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .style-hero {
+                padding: 60px 0;
+            }
+            
+            .style-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .style-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .style-nav-item {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons, .community-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-cta {
+                width: 100%;
+                max-width: 250px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span>Diva shoppers</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop1.html">Shop</a></li>
+                        <li><a href="style1.html" class="active">Style Studio</a></li>
+                        <li><a href="orderpage1.html">My Orders</a></li>
+                        <li><a href="submit1.html">Submit Order</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="user-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-user"></i> Sign In
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-shopping-bag"></i> Cart (3)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="style-hero">
+        <div class="container">
+            <h1>Style Studio</h1>
+            <p>Discover fashion inspiration, trend reports, and style guides to elevate your wardrobe</p>
+            <div class="cta-buttons">
+                <button class="btn-cta">
+                    <i class="fas fa-fire"></i> Explore Trends
+                </button>
+                <button class="btn-cta btn-cta-outline">
+                    <i class="fas fa-upload"></i> Share Your Style
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Style Navigation -->
+    <div class="container">
+        <div class="style-nav">
+            <div class="style-nav-item active" data-category="trending">
+                <i class="fas fa-fire style-icon"></i>
+                Trending Now
+            </div>
+            <div class="style-nav-item" data-category="looks">
+                <i class="fas fa-star style-icon"></i>
+                Featured Looks
+            </div>
+            <div class="style-nav-item" data-category="ootd">
+                <i class="fas fa-camera style-icon"></i>
+                #OOTD
+            </div>
+            <div class="style-nav-item" data-category="haul">
+                <i class="fas fa-shopping-bag style-icon"></i>
+                Fashion Hauls
+            </div>
+            <div class="style-nav-item" data-category="tips">
+                <i class="fas fa-lightbulb style-icon"></i>
+                Style Tips
+            </div>
+            <div class="style-nav-item" data-category="seasonal">
+                <i class="fas fa-snowflake style-icon"></i>
+                Seasonal Guides
+            </div>
+        </div>
+    </div>
+
+    <!-- Style Content -->
+    <div class="container">
+        <!-- Trending Now Content -->
+        <div class="style-content active" id="trending-content">
+            <h2 class="section-title">Trending Now</h2>
+            <div class="gallery-grid">
+                <!-- Item 1 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1485231183945-fffde7cb38d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Summer Trends">
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Summer 2023 Trends</h3>
+                        <p>Discover the hottest styles for this season</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#Summer</span>
+                            <span class="gallery-tag">#Trending</span>
+                            <span class="gallery-tag">#2023</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=720&q=80" alt="Street Style">
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Urban Street Style</h3>
+                        <p>Edgy looks for the fashion-forward</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#StreetStyle</span>
+                            <span class="gallery-tag">#Urban</span>
+                            <span class="gallery-tag">#Edgy</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 3 -->
+                <div class="gallery-item">
+                    <video controls poster="https://images.unsplash.com/photo-1445205170230-053b83016050?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80">
+                        <source src="#" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Color Blocking Tutorial</h3>
+                        <p>How to master this bold trend</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#Tutorial</span>
+                            <span class="gallery-tag">#ColorBlocking</span>
+                            <span class="gallery-tag">#HowTo</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Evening Wear">
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Evening Elegance</h3>
+                        <p>Glamorous looks for special occasions</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#Evening</span>
+                            <span class="gallery-tag">#Glam</span>
+                            <span class="gallery-tag">#Formal</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Casual Chic">
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Casual Chic</h3>
+                        <p>Effortless everyday style</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#Casual</span>
+                            <span class="gallery-tag">#Chic</span>
+                            <span class="gallery-tag">#Everyday</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Item 6 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Accessories">
+                    <button class="save-btn">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <div class="gallery-overlay">
+                        <h3 class="gallery-title">Accessory Game Strong</h3>
+                        <p>Elevate your look with statement pieces</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">#Accessories</span>
+                            <span class="gallery-tag">#Jewelry</span>
+                            <span class="gallery-tag">#StyleTips</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Featured Looks Content -->
+        <div class="style-content" id="looks-content">
+            <h2 class="section-title">Featured Looks</h2>
+            <div class="looks-grid">
+                <!-- Look 1 -->
+                <div class="look-card">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Office Chic" class="look-image">
+                    <div class="look-info">
+                        <h3 class="look-title">Office Chic</h3>
+                        <p class="look-description">Professional yet fashionable outfits for the workplace</p>
+                        <div class="look-actions">
+                            <button class="shop-look-btn">
+                                <i class="fas fa-shopping-bag"></i> Shop Look
+                            </button>
+                            <button class="save-btn" style="position: static; background: transparent;">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Look 2 -->
+                <div class="look-card">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=720&q=80" alt="Weekend Vibes" class="look-image">
+                    <div class="look-info">
+                        <h3 class="look-title">Weekend Vibes</h3>
+                        <p class="look-description">Comfortable and stylish casual outfits</p>
+                        <div class="look-actions">
+                            <button class="shop-look-btn">
+                                <i class="fas fa-shopping-bag"></i> Shop Look
+                            </button>
+                            <button class="save-btn" style="position: static; background: transparent;">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Look 3 -->
+                <div class="look-card">
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Date Night" class="look-image">
+                    <div class="look-info">
+                        <h3 class="look-title">Date Night</h3>
+                        <p class="look-description">Romantic and elegant evening outfits</p>
+                        <div class="look-actions">
+                            <button class="shop-look-btn">
+                                <i class="fas fa-shopping-bag"></i> Shop Look
+                            </button>
+                            <button class="save-btn" style="position: static; background: transparent;">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Look 4 -->
+                <div class="look-card">
+                    <img src="https://images.unsplash.com/photo-1485231183945-fffde7cb38d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Vacation Mode" class="look-image">
+                    <div class="look-info">
+                        <h3 class="look-title">Vacation Mode</h3>
+                        <p class="look-description">Resort wear and travel-friendly outfits</p>
+                        <div class="look-actions">
+                            <button class="shop-look-btn">
+                                <i class="fas fa-shopping-bag"></i> Shop Look
+                            </button>
+                            <button class="save-btn" style="position: static; background: transparent;">
+                                <i class="far fa-heart"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Style Tips Section -->
+    <section class="style-tips">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">Style Tips & Tricks</h2>
+            <div class="tips-container">
+                <!-- Tip 1 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="tip-title">Find Your Perfect Fit</h3>
+                    <p>Learn how to identify your body type and choose clothes that flatter your figure.</p>
+                </div>
+                
+                <!-- Tip 2 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 class="tip-title">Color Coordination</h3>
+                    <p>Master the art of color matching to create visually appealing outfits.</p>
+                </div>
+                
+                <!-- Tip 3 -->
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3 class="tip-title">Shoe Game Strong</h3>
+                    <p>How to choose the right shoes to complete your outfit and elevate your style.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Trends Carousel -->
+    <section class="trends-section">
+        <div class="container">
+            <h2 class="section-title">Hot Right Now</h2>
+            <div class="trends-carousel">
+                <div class="carousel-container">
+                    <!-- Trend 1 -->
+                    <div class="trend-item">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=720&q=80" alt="Cottagecore Trend">
+                        <div class="trend-overlay">
+                            <h3 class="trend-title">Cottagecore</h3>
+                            <p>Romantic, rural-inspired fashion</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Trend 2 -->
+                    <div class="trend-item">
+                        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Y2K Revival">
+                        <div class="trend-overlay">
+                            <h3 class="trend-title">Y2K Revival</h3>
+                            <p>Early 2000s fashion is back</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Trend 3 -->
+                    <div class="trend-item">
+                        <img src="https://images.unsplash.com/photo-1485231183945-fffde7cb38d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Sustainable Fashion">
+                        <div class="trend-overlay">
+                            <h3 class="trend-title">Sustainable Fashion</h3>
+                            <p>Eco-friendly and ethical clothing</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Trend 4 -->
+                    <div class="trend-item">
+                        <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Athleisure">
+                        <div class="trend-overlay">
+                            <h3 class="trend-title">Athleisure</h3>
+                            <p>Comfort meets style</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Section -->
+    <section class="community-section">
+        <div class="container">
+            <div class="community-content">
+                <h2 class="community-title">Join Our Style Community</h2>
+                <p>Connect with fashion lovers, share your outfits, and get inspired by others</p>
+                
+                <div class="community-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50K+</div>
+                        <div class="stat-label">Style Enthusiasts</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Outfits Shared</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5K+</div>
+                        <div class="stat-label">Style Tips</div>
+                    </div>
+                </div>
+                
+                <div class="community-buttons">
+                    <button class="btn-cta">
+                        <i class="fas fa-users"></i> Join Community
+                    </button>
+                    <button class="btn-cta btn-cta-outline">
+                        <i class="fas fa-camera"></i> Share Your Style
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Elevate Your Style?</h2>
+                <p>Discover new fashion inspiration and shop the latest trends with DivaCart</p>
+                <div class="cta-buttons">
+                    <button class="btn-cta">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </button>
+                    <button class="btn-cta btn-cta-outline">
+                        <i class="fas fa-star"></i> Explore Trends
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>DivaCart</h3>
+                    <p>Your ultimate fashion hub for shopping, tracking orders, and exploring the latest trends from your favorite stores.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="#">Style Studio</a></li>
+                        <li><a href="#">My Orders</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Women's Fashion</a></li>
+                        <li><a href="#">Men's Fashion</a></li>
+                        <li><a href="#">Shoes</a></li>
+                        <li><a href="#">Accessories</a></li>
+                        <li><a href="#">Beauty</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@divacart.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +256771949111</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Fashion Ave, NY</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 DivaCart. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="imageModalTitle">Style Inspiration</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image-container">
+                    <img src="" alt="Style Image" class="modal-image" id="modalImage">
+                </div>
+                <div class="modal-info">
+                    <h2 id="modalLookTitle">Summer 2023 Trends</h2>
+                    <p class="modal-description" id="modalDescription">Discover the hottest styles for this season with our curated collection of summer fashion.</p>
+                    <div class="modal-tags" id="modalTags">
+                        <span class="modal-tag">#Summer</span>
+                        <span class="modal-tag">#Trending</span>
+                        <span class="modal-tag">#2023</span>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="shop-look-btn">
+                            <i class="fas fa-shopping-bag"></i> Shop This Look
+                        </button>
+                        <button class="save-btn" style="position: static; background: transparent;">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('mainNav').classList.toggle('active');
+        });
+
+        // Style Navigation
+        const styleNavItems = document.querySelectorAll('.style-nav-item');
+        const styleContents = document.querySelectorAll('.style-content');
+        
+        styleNavItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all items
+                styleNavItems.forEach(i => i.classList.remove('active'));
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                
+                // Hide all style contents
+                styleContents.forEach(content => content.classList.remove('active'));
+                // Show selected style content
+                document.getElementById(`${category}-content`).classList.add('active');
+            });
+        });
+
+        // Save Button Functionality
+        const saveButtons = document.querySelectorAll('.save-btn');
+        saveButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const icon = this.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    this.classList.add('active');
+                } else {
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    this.classList.remove('active');
+                }
+            });
+        });
+
+        // Image Modal
+        const imageModal = document.getElementById('imageModal');
+        const closeModal = document.getElementById('closeModal');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const modalImage = document.getElementById('modalImage');
+        const modalLookTitle = document.getElementById('modalLookTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalTags = document.getElementById('modalTags');
+        
+        // Open modal when gallery item is clicked
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const imageSrc = this.querySelector('img') ? this.querySelector('img').src : this.querySelector('video').poster;
+                const title = this.querySelector('.gallery-title').textContent;
+                const description = this.querySelector('p').textContent;
+                const tags = this.querySelector('.gallery-tags').innerHTML;
+                
+                modalImage.src = imageSrc;
+                modalLookTitle.textContent = title;
+                modalDescription.textContent = description;
+                modalTags.innerHTML = tags;
+                
+                imageModal.style.display = 'flex';
+            });
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', function() {
+            imageModal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === imageModal) {
+                imageModal.style.display = 'none';
+            }
+        });
+
+        // Shop Look Buttons
+        const shopLookButtons = document.querySelectorAll('.shop-look-btn');
+        shopLookButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const lookTitle = this.closest('.look-card') ? 
+                    this.closest('.look-card').querySelector('.look-title').textContent :
+                    'This Look';
+                alert(`Redirecting to shop to find items for: ${lookTitle}`);
+            });
+        });
+
+        // Community Join Button
+        document.querySelector('.community-buttons .btn-cta').addEventListener('click', function() {
+            alert('Welcome to the DivaCart Style Community! You will be redirected to our community portal.');
+        });
+    </script>
+</body>
+</html>
